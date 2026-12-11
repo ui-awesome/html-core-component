@@ -23,7 +23,8 @@ Exception messages quote names and values with single quotes instead of backtick
 ### Empty list tags
 
 `listType('')` and `listItemTag('')` now throw `InvalidArgumentException`. Previously the empty string passed validation
-and could render a `<div>` in place of the list or list-item element. Use `false` to skip the wrapper.
+and could render a `<div>` in place of the list or list-item element. Use `false` to skip the wrapper, or pass an
+explicit tag (such as `Block::DIV`) if you relied on that element.
 
 ## 0.3.0
 

@@ -38,7 +38,7 @@
 ### Installation
 
 ```bash
-composer require ui-awesome/html-core-component:^0.4
+composer require ui-awesome/html-core-component:^0.5
 ```
 
 ### Quick start
@@ -159,7 +159,8 @@ echo NavBar::tag()
     ->render();
 ```
 
-The first dropdown relabels the default toggle; the second keeps its own toggle and still receives the list class:
+The first dropdown uses the default toggle with the label `Account`. The second keeps its own `Help` toggle. Both
+receive the `dropdown-menu` class.
 
 #### Menu with wrapped labels
 
@@ -253,27 +254,24 @@ of repeating string literals.
 | `DropdownVariant` | `LANGUAGE` (`language`)                                                                 |
 | `ComponentState`  | `DISMISSIBLE` (`dismissible`)                                                           |
 
-Pass the backing value to `ComponentContext`, and compare against it in a theme:
+Pass the enum cases to `ComponentContext` using the `$config` from the previous example:
 
 ```php
 use UIAwesome\Html\Core\Component\Toggle;
 use UIAwesome\Html\Core\Component\Values\{ComponentName, ToggleVariant};
 use UIAwesome\Html\Core\Config\ComponentContext;
 
+$context = new ComponentContext(ComponentName::TOGGLE, variant: ToggleVariant::MENU);
+
 echo Toggle::tag()
-    ->config($config, new ComponentContext(ComponentName::TOGGLE->value, variant: ToggleVariant::MENU->value))
+    ->config($config, $context)
     ->content('Menu')
     ->render();
-
-// Inside ThemeInterface::getRecipes()
-if ($context->component === ComponentName::TOGGLE->value && $context->variant === ToggleVariant::MENU->value) {
-    // ...
-}
 ```
 
-Passing the enum cases directly to `ComponentContext` requires an `ui-awesome/html-core` version whose
-`ComponentContext` accepts `BackedEnum` values. Alert color variants (`danger`, `success`, ...), sizes, and schemes
-remain plain strings defined by each theme.
+The `ui-awesome/html-core` dependency for 0.5 also accepts the enum cases directly in `ComponentContext`. The context
+exposes their backing strings, so compare it against `->value` in a theme. Alert color variants, sizes, and schemes
+remain strings defined by each theme.
 
 > [!NOTE]
 >
@@ -299,8 +297,9 @@ installation, client setup and verification.
   alert, breadcrumb, dropdown, navbar, toggle, item and menu components, active-path and disabled-link behavior, label
   encoding, toggles and application-scoped theme configuration through `Config` and `ComponentContext`.
 
-See the [repository guides](#documentation), the [skill source](skills/ui-awesome-html-core-component/SKILL.md), the
-source PHPDoc and the [changelog](CHANGELOG.md).
+Use the source PHPDoc, [repository guides](#documentation),
+[skill source](skills/ui-awesome-html-core-component/SKILL.md), and [changelog](CHANGELOG.md) from the installed
+revision for package-specific behavior. This package is framework-independent; no Yii application skill is required.
 
 ## Package information
 
