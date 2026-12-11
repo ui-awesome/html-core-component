@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - feat(menu): keep explicit dropdown and menu values over parent defaults, and add `toggleLabel()` to relabel the applied toggle.
 - feat: add string-backed enums for component context names.
 - fix(menu): reject empty `listType()` and `listItemTag()` values, set the version to `0.5.0`, and document nested defaults and upgrade notes.
+- docs(skills): add package-specific AI guidance, native discovery links and reproducible usage prompts.
 
 ## 0.4.1 September 14, 2026
 
@@ -43,5 +44,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## 0.1.0 March 31, 2024
 
-- Enh #1: Initial release (@terabytesoftw)
-- Enh #2: Add `ui-awesome/html-core` package (@terabytesoftw)
+- feat: initial development release.
