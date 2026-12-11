@@ -12,8 +12,8 @@ do not set that value on the child.
 
 ### Own link tag on a fresh instance
 
-`hasOwnLinkTag()` now returns `false` on a fresh `Menu`, `Dropdown`, or `Breadcrumb`, and `true` only after
-`linkTag()` is called. The rendered link tag is unchanged and still defaults to `<a>`.
+`hasOwnLinkTag()` now returns `false` on a fresh `Menu`, `Dropdown`, or `Breadcrumb`, and `true` only after `linkTag()`
+is called. The rendered link tag is unchanged and still defaults to `<a>`.
 
 ### Exception messages
 
@@ -22,16 +22,16 @@ Exception messages quote names and values with single quotes instead of backtick
 
 ### Empty list tags
 
-`listType('')` and `listItemTag('')` now throw `InvalidArgumentException`. Previously the empty string passed
-validation and could render a `<div>` in place of the list or list-item element. Use `false` to skip the wrapper.
+`listType('')` and `listItemTag('')` now throw `InvalidArgumentException`. Previously the empty string passed validation
+and could render a `<div>` in place of the list or list-item element. Use `false` to skip the wrapper.
 
 ## 0.3.0
 
 ### Application-scoped configuration
 
 `DefaultsProviderInterface`, `ThemeProviderInterface`, `BaseTag::addDefaultProvider()`, and
-`BaseTag::addThemeProvider()` were removed. Use `Config`, `ThemeInterface`, `ComponentContext`, and
-`BaseTag::config()` instead.
+`BaseTag::addThemeProvider()` were removed. Use `Config`, `ThemeInterface`, `ComponentContext`, and `BaseTag::config()`
+instead.
 
 `config()` applies recipes immediately. Call it before fluent setters that must remain local overrides:
 
@@ -48,8 +48,8 @@ packages or an application `ThemeInterface` implementation.
 
 ### Dropdown markup
 
-`Dropdown` no longer renders an intermediate `<div>` between its container and list. The list is now a direct child,
-and the component attributes move to the container.
+`Dropdown` no longer renders an intermediate `<div>` between its container and list. The list is now a direct child, and
+the component attributes move to the container.
 
 Before:
 
@@ -75,8 +75,8 @@ After:
 </div>
 ```
 
-`containerTag` defaults to `Block::DIV`. With `containerTag(false)`, no element remains to carry the component's
-`id`, classes, or other attributes; move them to the enclosing element.
+`containerTag` defaults to `Block::DIV`. With `containerTag(false)`, no element remains to carry the component's `id`,
+classes, or other attributes; move them to the enclosing element.
 
 ### Item link tag
 
@@ -114,8 +114,7 @@ Menu::tag()
 - `Menu::widget()` and `Svg::widget()` were renamed to `Menu::tag()` and `Svg::tag()`.
 - Cookbook keys no longer include parentheses: use `'role'`, not `'role()'`.
 - Tag setters use backed enum cases such as `Block::NAV` and `Inline::SPAN` instead of string tag names.
-- `UIAwesome\Html\Interop\RenderInterface` was replaced by
-  `UIAwesome\Html\Contracts\RenderableInterface`.
+- `UIAwesome\Html\Interop\RenderInterface` was replaced by `UIAwesome\Html\Contracts\RenderableInterface`.
 
 The old `Concern` namespace was split:
 

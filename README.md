@@ -1,6 +1,8 @@
 <!-- markdownlint-disable MD041 -->
 <p align="center">
-    <img src="https://raw.githubusercontent.com/ui-awesome/.github/refs/heads/main/logo/ui_awesome.png" alt="UI Awesome" width="25%">
+    <a href="https://github.com/ui-awesome/html-core-component" target="_blank">
+        <img src="https://raw.githubusercontent.com/ui-awesome/.github/refs/heads/main/logo/ui_awesome.png" alt="UI Awesome" width="25%">
+    </a>
     <h1 align="center">Html Core Component</h1>
     <br>
 </p>
@@ -10,14 +12,14 @@
     <a href="https://github.com/ui-awesome/html-core-component/actions/workflows/build.yml" target="_blank">
         <img src="https://img.shields.io/github/actions/workflow/status/ui-awesome/html-core-component/build.yml?style=for-the-badge&label=PHPUnit&logo=github" alt="PHPUnit">
     </a>
+    <a href="https://codecov.io/github/ui-awesome/html-core-component" target="_blank">
+        <img src="https://img.shields.io/codecov/c/github/ui-awesome/html-core-component.svg?style=for-the-badge&logo=codecov&logoColor=white&label=Coverage" alt="Coverage">
+    </a>
     <a href="https://dashboard.stryker-mutator.io/reports/github.com/ui-awesome/html-core-component/main" target="_blank">
         <img src="https://img.shields.io/endpoint?style=for-the-badge&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2Fui-awesome%2Fhtml-core-component%2Fmain" alt="Mutation Testing">
     </a>
     <a href="https://github.com/ui-awesome/html-core-component/actions/workflows/static.yml" target="_blank">
         <img src="https://img.shields.io/github/actions/workflow/status/ui-awesome/html-core-component/static.yml?style=for-the-badge&label=PHPStan&logo=github" alt="PHPStan">
-    </a>
-    <a href="https://github.com/ui-awesome/html-core-component/actions/workflows/security.yml" target="_blank">
-        <img src="https://img.shields.io/github/actions/workflow/status/ui-awesome/html-core-component/security.yml?style=for-the-badge&label=Security&logo=github" alt="Security">
     </a>
 </p>
 
@@ -29,8 +31,8 @@
 ## Features
 
 <picture>
-    <source media="(max-width: 767px)" srcset="./docs/svgs/features-mobile.svg">
-    <img src="./docs/svgs/features.svg" alt="Feature Overview" style="width: 100%;">
+    <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/ui-awesome/html-core-component/main/docs/svgs/features-mobile.svg">
+    <img src="https://raw.githubusercontent.com/ui-awesome/html-core-component/main/docs/svgs/features.svg" alt="Feature Overview" style="width: 100%;">
 </picture>
 
 ### Installation
@@ -41,9 +43,9 @@ composer require ui-awesome/html-core-component:^0.4
 
 ### Quick start
 
-This package ships both abstract base classes (for subclassing) and ready-to-use concrete classes (`Alert`, `Breadcrumb`,
-`Dropdown`, `NavBar`, `Toggle`, `Item`, `Menu`). The concrete classes can be used directly via `::tag()` without any
-subclassing.
+This package ships both abstract base classes (for subclassing) and ready-to-use concrete classes (`Alert`,
+`Breadcrumb`, `Dropdown`, `NavBar`, `Toggle`, `Item`, `Menu`). The concrete classes can be used directly via `::tag()`
+without any subclassing.
 
 The exposed abstractions are:
 
@@ -190,7 +192,9 @@ echo Menu::tag()
 
 #### Application-scoped styling
 
-Framework styling is supplied by a `ThemeInterface` implementation resolved through `Config` and applied with `BaseTag::config()`. The theme reads the `ComponentContext` to pick the recipe, so variants (`danger`, `info`, `warning`, ...) travel with the context instead of being hard-coded on the component.
+Framework styling is supplied by a `ThemeInterface` implementation resolved through `Config` and applied with
+`BaseTag::config()`. The theme reads the `ComponentContext` to pick the recipe, so variants (`danger`, `info`,
+`warning`, ...) travel with the context instead of being hard-coded on the component.
 
 ```php
 use UIAwesome\Html\Core\Component\Alert;
@@ -238,8 +242,8 @@ echo Alert::tag(['class' => 'alert alert-danger'])->content('Watch out!')->rende
 #### Component context names
 
 The component names, structural variants, and states this package defines are string-backed enums under
-`UIAwesome\Html\Core\Component\Values`, so callers and themes reference a symbol that static analysis can check
-instead of repeating string literals.
+`UIAwesome\Html\Core\Component\Values`, so callers and themes reference a symbol that static analysis can check instead
+of repeating string literals.
 
 | Enum              | Cases                                                                                   |
 | ----------------- | --------------------------------------------------------------------------------------- |
@@ -272,15 +276,31 @@ Passing the enum cases directly to `ComponentContext` requires an `ui-awesome/ht
 remain plain strings defined by each theme.
 
 > [!NOTE]
+>
 > The `Bootstrap5` and `Flowbite` cookbooks were removed in `0.3.0`. Flowbite is discontinued, and the Bootstrap 5
 > presets are being republished as standalone theme packages. See the [Upgrade Guide](UPGRADE.md) for the migration.
 
 ## Documentation
 
-For detailed testing, migration, and quality workflows.
+Practical guides for upgrading the package and running its development checks.
 
-- [Testing Guide](docs/testing.md)
-- [Upgrade Guide](UPGRADE.md)
+- ⬆️ [Upgrade Guide](UPGRADE.md)
+- 🧪 [Testing Guide](https://github.com/ui-awesome/html-core-component/blob/main/docs/testing.md)
+
+## AI assistance
+
+AI agents: read the [documentation index](https://yii2-framework.github.io/docs/llms.txt) and fetch the Markdown version
+of a page by appending `index.md` to its URL. The
+[AI agents guide](https://github.com/yii2-framework/docs/blob/main/src/content/docs/project/ai-agents.md) covers skill
+installation, client setup and verification.
+
+- 🤖
+  [`ui-awesome-html-core-component` skill](https://github.com/ui-awesome/html-core-component/blob/main/docs/agents.md):
+  alert, breadcrumb, dropdown, navbar, toggle, item and menu components, active-path and disabled-link behavior, label
+  encoding, toggles and application-scoped theme configuration through `Config` and `ComponentContext`.
+
+See the [repository guides](#documentation), the [skill source](skills/ui-awesome-html-core-component/SKILL.md), the
+source PHPDoc and the [changelog](CHANGELOG.md).
 
 ## Package information
 
@@ -290,14 +310,25 @@ For detailed testing, migration, and quality workflows.
 
 ## Project status
 
-[![Codecov](https://img.shields.io/codecov/c/github/ui-awesome/html-core-component.svg?style=for-the-badge&logo=codecov&logoColor=white&label=Coverage)](https://codecov.io/github/ui-awesome/html-core-component)
 [![PHPStan Level Max](https://img.shields.io/badge/PHPStan-Level%20Max-4F5D95.svg?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ui-awesome/html-core-component/actions/workflows/static.yml)
 [![Quality](https://img.shields.io/github/actions/workflow/status/ui-awesome/html-core-component/quality.yml?style=for-the-badge&label=Quality&logo=github)](https://github.com/ui-awesome/html-core-component/actions/workflows/quality.yml)
-[![StyleCI](https://img.shields.io/badge/StyleCI-Passed-44CC11.svg?style=for-the-badge&logo=github&logoColor=white)](https://github.styleci.io/repos/776381948?branch=main)
+[![StyleCI](https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fgithub.styleci.io%2Frepos%2F776381948%2Fshield%3Fbranch%3Dmain&query=%2F%2F*%5Blocal-name%28%29%3D%27text%27%5D%5B2%5D&label=StyleCI&style=for-the-badge&logo=github&logoColor=white&color=4F5D95)](https://github.styleci.io/repos/776381948?branch=main)
+
+## Security
+
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/ui-awesome/html-core-component/badge?style=for-the-badge)](https://scorecard.dev/viewer/?uri=github.com/ui-awesome/html-core-component)
+[![Zizmor](https://img.shields.io/github/actions/workflow/status/ui-awesome/html-core-component/security.yml?style=for-the-badge&label=Zizmor&logo=github)](https://github.com/ui-awesome/html-core-component/actions/workflows/security.yml)
+
+## Built with AI
+
+[![Built with Claude Code](https://img.shields.io/badge/Built%20with-Claude%20Code-D97757.svg?style=for-the-badge&logo=claude&logoColor=white)](https://claude.com/claude-code)
+[![Built with Codex](https://img.shields.io/badge/Built%20with-Codex-10A37F.svg?style=for-the-badge&logo=openaigym&logoColor=white)](https://openai.com/codex)
+[![Reviewed by CodeRabbit](https://img.shields.io/badge/Reviewed%20by-CodeRabbit-FF570A.svg?style=for-the-badge&logo=coderabbit&logoColor=white)](https://www.coderabbit.ai)
 
 ## Our social networks
 
 [![Follow on X](https://img.shields.io/badge/-Follow%20on%20X-1DA1F2.svg?style=for-the-badge&logo=x&logoColor=white&labelColor=000000)](https://x.com/Terabytesoftw)
+[![Follow on Facebook](https://img.shields.io/badge/-Follow%20on%20Facebook-1877F2.svg?style=for-the-badge&logo=facebook&logoColor=white&labelColor=000000)](https://www.facebook.com/wilmer.arambula.9)
 
 ## License
 
