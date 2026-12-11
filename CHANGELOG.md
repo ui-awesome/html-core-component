@@ -14,10 +14,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs: align `README.md` base imports, navbar menu and toggle composition, and divider usage with the current API.
 - fix: integrate current core and SVG development dependencies while preserving component output and sensitive text.
 - chore(deps): update HTML-related dependencies to their latest development versions.
-- feat(menu): keep explicit dropdown and menu values over parent defaults, and add `toggleLabel()` to relabel the applied toggle.
+- feat(menu)!: keep explicit nested menu and dropdown values over parent defaults and add `toggleLabel()`.
 - feat: add string-backed enums for component context names.
-- fix(menu): reject empty `listType()` and `listItemTag()` values, set the version to `0.5.0`, and document nested defaults and upgrade notes.
+- fix(menu)!: reject empty `listType()` and `listItemTag()` values; pass `false` to omit the wrapper.
 - docs(skills): add package-specific AI guidance, native discovery links and reproducible usage prompts.
+- chore: update `CHANGELOG.md`, `README.md`, and upgrade guide for version `0.5.0`.
 
 ## 0.4.1 September 14, 2026
 

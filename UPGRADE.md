@@ -23,7 +23,9 @@ Exception messages quote names and values with single quotes instead of backtick
 ### Empty list tags
 
 `listType('')` and `listItemTag('')` now throw `InvalidArgumentException`. Previously the empty string passed validation
-and could render a `<div>` in place of the list or list-item element. Use `false` to skip the wrapper.
+and could render a `<div>` in place of the list or list-item element. Use `listType('ul')` or `listType('ol')` for the
+list and `listItemTag('li')` for each item. To omit either wrapper, pass `false` to the corresponding setter. If your
+markup relied on the old `<div>`, supply that element separately.
 
 ## 0.3.0
 
