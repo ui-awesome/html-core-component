@@ -138,8 +138,7 @@ final class Dropdown extends BaseItemList implements ContentInterface
                     Lists::UL,
                     $items,
                     $list,
-                    encode:
-                    false,
+                    encode: false,
                 ),
             ),
             $this->attributes,
