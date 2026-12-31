@@ -227,7 +227,12 @@ document.addEventListener("click", (event) => {
     button.setAttribute("aria-expanded", String(button.getAttribute("aria-expanded") !== "true"));
     sync(button);
   } else {
-    document.getElementById(button.getAttribute("aria-controls")).remove();
+    const target = document.getElementById(button.getAttribute("aria-controls"));
+
+    // Only the close button of an alert is inside the element that it controls.
+    if (target.contains(button)) {
+      target.remove();
+    }
   }
 });
 ```
