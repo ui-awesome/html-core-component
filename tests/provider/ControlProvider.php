@@ -63,6 +63,11 @@ final class ControlProvider
                 [],
                 '<a><span aria-hidden="true">x</span> Close</a>',
             ],
+            'image with single quotes' => [
+                "<img src='/a.png' alt='Acme'>",
+                [],
+                "<a><img src='/a.png' alt='Acme'></a>",
+            ],
             'image' => [
                 '<img src="/a.png" alt="Acme">',
                 [],
@@ -131,6 +136,14 @@ final class ControlProvider
             ],
             'hidden element with a title' => [
                 '<span aria-hidden="true" title="Close"></span>',
+                [],
+            ],
+            'hidden text with single quotes' => [
+                "<span aria-hidden='true'>Close</span>",
+                [],
+            ],
+            'image with a blank text in single quotes' => [
+                "<img src='/a.png' alt=' '>",
                 [],
             ],
             'hidden text' => [

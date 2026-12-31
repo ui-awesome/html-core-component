@@ -25,7 +25,7 @@ final class Control
     /**
      * Regular expression for an element that assistive technology does not read.
      */
-    private const string HIDDEN_PATTERN = '/<([a-z][a-z0-9]*)\b[^>]*\saria-hidden="true"[^>]*>.*?<\/\1>/is';
+    private const string HIDDEN_PATTERN = '/<([a-z][a-z0-9]*)\b[^>]*\saria-hidden=["\']true["\'][^>]*>.*?<\/\1>/is';
     /**
      * Regular expression for the elements that a link or a button cannot contain.
      *
@@ -40,7 +40,7 @@ final class Control
     /**
      * Regular expression for the attributes that name a control without text.
      */
-    private const string NAME_PATTERN = '/\s(?:alt|aria-label|aria-labelledby|title)="[^"]*[^"\s]/i';
+    private const string NAME_PATTERN = '/\s(?:alt|aria-label|aria-labelledby|title)=(?:"[^"]*[^"\s]|\'[^\']*[^\'\s])/i';
 
     /**
      * Renders a link or a button.

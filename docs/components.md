@@ -202,19 +202,17 @@ The recipe of `AlertPart::CLOSE` configures a `uiawesome\html\form\Button`.
 
 ## Behavior without a framework
 
-The components render markup only. In `NavBar` and `Dropdown` the element that the button shows and hides is the next
-one, so one rule hides it while the button says that it is collapsed. Put the target of a `Toggle` of your own right
-after it, or hide it with a rule for its ID:
-
-```css
-button[aria-expanded="false"] + * {
-  display: none;
-}
-```
-
-And one listener switches the buttons and removes the dismissed alerts:
+The components render markup only. One script hides what a collapsed button controls, switches the buttons and removes
+the dismissed alerts. It finds each element by the ID in `aria-controls`, so that element can be anywhere in the page:
 
 ```js
+const sync = (button) => {
+  document.getElementById(button.getAttribute("aria-controls")).hidden =
+    button.getAttribute("aria-expanded") === "false";
+};
+
+document.querySelectorAll("button[aria-expanded]").forEach(sync);
+
 document.addEventListener("click", (event) => {
   const button = event.target.closest("button[aria-controls], button[aria-pressed]");
 
@@ -226,6 +224,7 @@ document.addEventListener("click", (event) => {
     button.setAttribute("aria-pressed", String(button.getAttribute("aria-pressed") !== "true"));
   } else if (button.hasAttribute("aria-expanded")) {
     button.setAttribute("aria-expanded", String(button.getAttribute("aria-expanded") !== "true"));
+    sync(button);
   } else {
     document.getElementById(button.getAttribute("aria-controls")).remove();
   }
