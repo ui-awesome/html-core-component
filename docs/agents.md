@@ -1,8 +1,8 @@
 # AI assistance
 
 The canonical package skill is [ui-awesome-html-core-component](../skills/ui-awesome-html-core-component/SKILL.md). It
-covers alerts, menus and navigation primitives. The checkout's `.agents/skills/` and `.claude/skills/` links point to
-that single source; no client-specific copies are maintained.
+covers building and theming alerts, breadcrumbs, dropdowns, menus, navbars and toggles. The checkout's `.agents/skills/`
+and `.claude/skills/` links point to that single source; no client-specific copies are maintained.
 
 ## Install in an application
 
@@ -46,15 +46,15 @@ Explicit Codex invocation (adapt the first line to the other client's native mec
 
 ```text
 $ui-awesome-html-core-component
-Render a breadcrumb from three Item objects, with a current path and a disabled item. Verify label encoding, active state and that a reusable base Item is unchanged.
+Render a navbar with a menu, a dropdown and a theme that answers for three parts. Verify label encoding, the current page, a disabled item, and that the shared theme and menu are unchanged.
 Use the installed source, show executable checks, and do not install dependencies or alter unrelated code.
 ```
 
 Natural selection, without naming the skill:
 
 ```text
-How do I build a dropdown and navbar with ui-awesome/html-core-component while keeping client-side behavior an explicit application responsibility?
-Include a runnable normal case, a boundary case and a deliberate invalid-input or unsupported-capability case.
+How do I add an account dropdown to my site navigation in PHP so that screen readers announce it correctly and I can use my own CSS classes?
+Include a runnable normal case, a dropdown that shows only an icon, and a deliberate case that must fail.
 ```
 
 Expected verification: inspect the referenced source contracts, execute the generated PHP with independent assertions,

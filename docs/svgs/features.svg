@@ -1,41 +1,47 @@
 <svg viewBox="0 0 1200 380" width="100%" height="340" xmlns="http://www.w3.org/2000/svg">
     <style>
         text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-        .box-bg { fill: #e6f4ea; stroke: #a7cdb3; stroke-width: 1; }
-        .title { font-weight: 700; font-size: 16px; fill: #1a202c; }
-        .content { font-size: 13px; fill: #4a5568; }
+        .box-bg { fill: rgba(31, 136, 61, 0.1); }
+        .title { font-weight: 700; font-size: 16px; fill: #000000; }
+        .content { font-size: 13px; fill: #333333; }
+
+        @media (prefers-color-scheme: dark) {
+            .box-bg { fill: rgba(31, 136, 61, 0.2); }
+            .title { fill: #ffffff; }
+            .content { fill: #ffffff; }
+        }
     </style>
 
     <g>
         <rect class="box-bg" x="20" y="20" width="570" height="100" rx="6"/>
         <rect x="20" y="20" width="4" height="100" fill="#1f883d"/>
         <text class="title" x="40" y="50">Accessible Navigation</text>
-        <text class="content" x="40" y="78">aria-current, aria-label, aria-controls wired into Menu and Toggle</text>
-        <text class="content" x="40" y="98">First/last item classes and active link state for keyboard users</text>
+        <text class="content" x="40" y="78">Alerts, breadcrumbs, disclosures and toggles follow the ARIA patterns</text>
+        <text class="content" x="40" y="98">Links and buttons without a name, or nested, are rejected</text>
     </g>
 
     <g>
         <rect class="box-bg" x="610" y="20" width="570" height="100" rx="6"/>
         <rect x="610" y="20" width="4" height="100" fill="#1f883d"/>
-        <text class="title" x="630" y="50">Composable Primitives</text>
-        <text class="content" x="630" y="78">BaseAlert, BaseBreadcrumb, BaseDropdown, BaseNavBar, BaseToggle</text>
-        <text class="content" x="630" y="98">Reusable base classes for building consistent UI component families</text>
+        <text class="title" x="630" y="50">Themed by Part</text>
+        <text class="content" x="630" y="78">Every element is an enum case that one theme answers for</text>
+        <text class="content" x="630" y="98">The same components for any CSS framework, or for your own classes</text>
     </g>
 
     <g>
         <rect class="box-bg" x="20" y="140" width="570" height="100" rx="6"/>
         <rect x="20" y="140" width="4" height="100" fill="#1f883d"/>
         <text class="title" x="40" y="170">Framework-Friendly Hooks</text>
-        <text class="content" x="40" y="198">Data attributes for Bootstrap, Flowbite, Tailwind UI integrations</text>
-        <text class="content" x="40" y="218">Toggle components emit data-bs-*, data-collapse-*, data-drawer-* hooks</text>
+        <text class="content" x="40" y="198">Themes add data-bs-* and any other attribute that a script needs</text>
+        <text class="content" x="40" y="218">Recipes read the identifier of the element that a toggle controls</text>
     </g>
 
     <g>
         <rect class="box-bg" x="610" y="140" width="570" height="100" rx="6"/>
         <rect x="610" y="140" width="4" height="100" fill="#1f883d"/>
         <text class="title" x="630" y="170">html-core Foundation</text>
-        <text class="content" x="630" y="198">Built on UIAwesome\Html\Core\Element\BaseBlock with Fiber-aware rendering</text>
-        <text class="content" x="630" y="218">Shares contracts, helpers, mixins with the rest of the UI Awesome line</text>
+        <text class="content" x="630" y="198">Built on the tags and global attributes of html-core</text>
+        <text class="content" x="630" y="218">Buttons and dividers are elements of html</text>
     </g>
 
     <g>
@@ -43,14 +49,14 @@
         <rect x="20" y="260" width="4" height="100" fill="#1f883d"/>
         <text class="title" x="40" y="290">Immutable Fluent API</text>
         <text class="content" x="40" y="318">Every setter returns a new instance for safe composition</text>
-        <text class="content" x="40" y="338">Clone-based state management with cookbook factory defaults</text>
+        <text class="content" x="40" y="338">No static or global state, safe in long-running workers</text>
     </g>
 
     <g>
         <rect class="box-bg" x="610" y="260" width="570" height="100" rx="6"/>
         <rect x="610" y="260" width="4" height="100" fill="#1f883d"/>
         <text class="title" x="630" y="290">Menu &amp; Item Engine</text>
-        <text class="content" x="630" y="318">Menu and Item classes drive breadcrumbs, dropdowns, and nav menus</text>
-        <text class="content" x="630" y="338">Active-path matching, dividers, prefix/suffix items, link wrappers</text>
+        <text class="content" x="630" y="318">Menu, Breadcrumb and Dropdown share the same Item entries</text>
+        <text class="content" x="630" y="338">Current page, disabled links, icons, dividers and nested lists</text>
     </g>
 </svg>

@@ -24,8 +24,8 @@
 </p>
 
 <p align="center">
-    <strong>Composable, immutable PHP primitives for building UI components: alerts, breadcrumbs, dropdowns, navbars, toggles, and menu items.</strong><br>
-    <em>Accessible by default, fluent API, framework-friendly data hooks, and rendering powered by html-core.</em>
+    <strong>Accessible, immutable HTML components for PHP: alert, breadcrumb, dropdown, menu, navbar and toggle</strong><br>
+    <em>Valid HTML5 with the ARIA states already in place, and a theme that styles every part for any CSS framework.</em>
 </p>
 
 ## Features
@@ -38,250 +38,200 @@
 ### Installation
 
 ```bash
-composer require ui-awesome/html-core-component:^0.5
+composer require ui-awesome/html-core-component:^0.6
 ```
 
-### Quick start
+The package requires PHP `8.4` or later.
 
-This package ships both abstract base classes (for subclassing) and ready-to-use concrete classes (`Alert`,
-`Breadcrumb`, `Dropdown`, `NavBar`, `Toggle`, `Item`, `Menu`). The concrete classes can be used directly via `::tag()`
-without any subclassing.
+### Usage
 
-The exposed abstractions are:
-
-- `BaseAlert` / `Alert` dismissible alerts with prefix/suffix containers and an optional toggle.
-- `BaseBreadcrumb` / `Breadcrumb` accessible breadcrumb navigation with active-path detection.
-- `BaseDropdown` / `Dropdown` dropdown menus with toggles, dividers, and active-link wiring.
-- `BaseNavBar` / `NavBar` navigation bars with brand, menu, and collapsible toggle.
-- `BaseToggle` / `Toggle` button or link toggles with full data-attribute coverage (Bootstrap, Flowbite, Tailwind UI).
-
-#### Custom breadcrumb
+A furniture shop needs its navigation bar, a breadcrumb and a message for a declined card. The markup must be correct
+and accessible, and the look belongs to the stylesheet of the shop, so a theme gives each part its class.
 
 ```php
-use UIAwesome\Html\Core\Component\Base\BaseBreadcrumb;
-use UIAwesome\Html\Core\Component\Item;
+<?php
 
-final class Breadcrumb extends BaseBreadcrumb {}
+declare(strict_types=1);
+
+use uiawesome\html\core\component\{Alert, Breadcrumb, Dropdown, Item, Menu, NavBar};
+use uiawesome\html\core\component\part\{AlertPart, AlertVariant, DropdownPart, MenuPart, NavBarPart};
+use uiawesome\html\flow\Hr;
+use uiawesome\theme\Theme;
+
+$theme = Theme::compose()
+    ->with(AlertPart::ROOT, 'notice')
+    ->with(AlertVariant::DANGER, 'notice-danger')
+    ->with(DropdownPart::LIST, 'submenu')
+    ->with(MenuPart::LINK_ACTIVE, 'current')
+    ->with(NavBarPart::BRAND, 'logo')
+    ->with(NavBarPart::ROOT, 'site-bar');
+
+echo NavBar::tag()
+    ->id('site')
+    ->theme($theme)
+    ->brand('Oak & Pine', '/')
+    ->toggle('Menu')
+    ->menu(
+        Menu::tag()
+            ->currentPath('/orders')
+            ->items(
+                new Item('Catalog', '/catalog'),
+                new Item('Orders', '/orders'),
+                Dropdown::tag()
+                    ->id('account')
+                    ->content('Account')
+                    ->items(
+                        new Item('Profile', '/profile'),
+                        new Item('Invoices', '/invoices', disabled: true),
+                        Hr::tag(),
+                        new Item('Help', '/help'),
+                    ),
+            ),
+    ), "\n";
 
 echo Breadcrumb::tag()
-    ->items(
-        Item::tag()->label('Home')->link('/'),
-        Item::tag()->label('Library')->link('/library'),
-        Item::tag()->label('Data')->active(true),
-    )
-    ->currentPath('/library')
-    ->render();
-```
-
-#### Custom dropdown
-
-```php
-use UIAwesome\Html\Core\Component\Base\BaseDropdown;
-use UIAwesome\Html\Core\Component\Item;
-
-final class Dropdown extends BaseDropdown {}
-
-echo Dropdown::tag()
-    ->items(
-        Item::tag()->label('Profile')->link('/profile'),
-        Item::tag()->label('Settings')->link('/settings'),
-        Item::tag()->divider(),
-        Item::tag()->label('Sign out')->link('/logout'),
-    )
-    ->render();
-```
-
-#### Custom navbar with toggle
-
-This example renders markup only. Connect the button to a menu target and provide the required client-side behavior.
-
-```php
-use UIAwesome\Html\Core\Component\Base\{BaseNavBar, BaseToggle};
-use UIAwesome\Html\Core\Component\{Item, Menu};
-
-final class NavBar extends BaseNavBar {}
-final class Toggle extends BaseToggle {}
-
-echo NavBar::tag()
-    ->brandText('My App')
-    ->brandLink('/')
-    ->brandToggle(Toggle::tag()->content('Menu'))
-    ->menu(
-        Menu::tag()->items(
-            Item::tag()->label('Home')->link('/'),
-            Item::tag()->label('About')->link('/about'),
-        ),
-    )
-    ->render();
-```
-
-#### Nested defaults and toggle labels
-
-`NavBar::menuDefaultDefinitions()` configures the menu passed to `menu()`, and `Menu::dropdownDefaultDefinitions()`
-configures each nested dropdown, so a theme can supply a shared dropdown toggle and list classes.
-
-A value the child sets itself wins over the default. A dropdown keeps its own `toggle`, `toggleLabel`, `linkTag`,
-`listItemTag`, `linkActiveClass`, `linkDisabledClass`, and `linkAriaCurrent`. A menu keeps the same link and list-item
-values plus its own `listDropdownItemClass` and `dropdownDefaultDefinitions`, which then replace the navbar definitions
-as a whole. The `hasOwn*()` methods, such as `hasOwnToggle()` and `hasOwnLinkTag()`, report these choices; the remaining
-defaults still apply.
-
-`toggleLabel()` replaces only the content of the toggle that applies, whether the default or the dropdown's own, and
-keeps its markup, classes, `toggleContent()` decoration, and icons. A non-empty label requires a `BaseToggle`; rendering
-throws `InvalidArgumentException` when the toggle is raw markup or missing.
-
-```php
-use UIAwesome\Html\Core\Component\{Dropdown, Item, Menu, NavBar, Toggle};
-
-echo NavBar::tag()
-    ->menuDefaultDefinitions(
-        [
-            'dropdownDefaultDefinitions' => [
-                [
-                    'listClass' => 'dropdown-menu',
-                    'toggle' => Toggle::tag()->class('dropdown-toggle')->content('Menu'),
-                ],
-            ],
-        ],
-    )
-    ->menu(
-        Menu::tag()->items(
-            Dropdown::tag()
-                ->id('account')
-                ->items(Item::tag()->label('Profile')->link('/profile'))
-                ->toggleLabel('Account'),
-            Dropdown::tag()
-                ->id('help')
-                ->items(Item::tag()->label('Docs')->link('/docs'))
-                ->toggle(Toggle::tag()->class('help-toggle')->content('Help')),
-        ),
-    )
-    ->render();
-```
-
-The first dropdown uses the default toggle with the label `Account`. The second keeps its own `Help` toggle. Both
-receive the `dropdown-menu` class.
-
-#### Menu with wrapped labels
-
-Each item label can be wrapped in its own element (for styling or truncation) via `labelTag`/`labelClass`. Without
-`labelTag`, the label renders as plain text.
-
-```php
-use UIAwesome\Html\Core\Component\{Item, Menu};
-use UIAwesome\Html\Interop\Inline;
-
-echo Menu::tag()
-    ->type('nav')
-    ->linkClass('nav-link')
-    ->linkActiveClass('is-active')
-    ->items(
-        Item::tag()
-            ->label('Request')
-            ->link('/request')
-            ->active()
-            ->labelTag(Inline::SPAN)
-            ->labelClass('nav-link-label'),
-        Item::tag()
-            ->label('Logs')
-            ->link('/logs')
-            ->labelTag(Inline::SPAN)
-            ->labelClass('nav-link-label'),
-    )
-    ->render();
-```
-
-#### Application-scoped styling
-
-Framework styling is supplied by a `ThemeInterface` implementation resolved through `Config` and applied with
-`BaseTag::config()`. The theme reads the `ComponentContext` to pick the recipe, so variants (`danger`, `info`,
-`warning`, ...) travel with the context instead of being hard-coded on the component.
-
-```php
-use UIAwesome\Html\Core\Component\Alert;
-use UIAwesome\Html\Core\Config\{Call, ComponentContext, Config, Cookbook, Recipe};
-use UIAwesome\Html\Core\Theme\ThemeInterface;
-
-final class AppTheme implements ThemeInterface
-{
-    public function getName(): string
-    {
-        return 'app';
-    }
-
-    public function getRecipes(ComponentContext $context): iterable
-    {
-        if ($context->component !== 'alert' || $context->variant === null) {
-            return;
-        }
-
-        yield new Recipe(
-            'app.alert',
-            new Cookbook(new Call('class', "alert alert-{$context->variant}")),
-        );
-    }
-}
-
-$config = new Config(new AppTheme());
+    ->theme($theme)
+    ->separator('/')
+    ->items(new Item('Orders', '/orders'), new Item('Order 1042')), "\n";
 
 echo Alert::tag()
-    ->config($config, new ComponentContext('alert', variant: 'danger'))
-    ->content('Watch out!')
-    ->render();
+    ->id('payment')
+    ->theme($theme, AlertVariant::DANGER)
+    ->content('Your card was declined.')
+    ->dismissible('Close');
 ```
 
-`config()` applies recipes immediately. Call it before fluent setters that must remain local overrides.
+```html
+<nav class="site-bar" id="site">
+<a class="logo" href="/">Oak &amp; Pine</a>
+<button type="button" aria-controls="site-menu" aria-expanded="false">Menu</button>
+<div id="site-menu">
+<ul>
+<li>
+<a href="/catalog">Catalog</a>
+</li>
+<li>
+<a class="current" href="/orders" aria-current="page">Orders</a>
+</li>
+<li id="account">
+<button type="button" aria-controls="account-menu" aria-expanded="false">Account</button>
+<ul class="submenu" id="account-menu">
+<li>
+<a href="/profile">Profile</a>
+</li>
+<li>
+<a role="link" aria-disabled="true">Invoices</a>
+</li>
+<li>
+<hr>
+</li>
+<li>
+<a href="/help">Help</a>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</nav>
+<nav aria-label="breadcrumb">
+<ol>
+<li>
+<a href="/orders">Orders</a>
+</li>
+<li aria-current="page">
+<span aria-hidden="true">/</span>
+Order 1042
+</li>
+</ol>
+</nav>
+<div class="notice notice-danger" id="payment" role="alert">
+Your card was declined.
+<button type="button" aria-controls="payment">Close</button>
+</div>
+```
 
-For per-instance defaults that do not belong to a theme, pass them to the factory:
+The theme of the navbar reaches the menu and the dropdown inside it. The components add what assistive technology needs:
+the state of every button and the element that it controls, the current page, links that are really disabled, and
+separators that are not read aloud. No theme can remove it.
+
+### Components
+
+| Component    | Renders                                                                           |
+| ------------ | --------------------------------------------------------------------------------- |
+| `Alert`      | A message that is announced when it appears, with an optional icon and button.    |
+| `Breadcrumb` | The path to the current page.                                                     |
+| `Dropdown`   | A button that shows and hides a list of links.                                    |
+| `Menu`       | A list of links with nested lists, dividers and dropdowns, alone or in a `<nav>`. |
+| `NavBar`     | The brand, the menu and the button that shows it on small screens.                |
+| `Toggle`     | A button that is on or off, or that shows and hides another element.              |
+
+Every component is immutable: each setter returns a new instance. `Item` is the data of one entry, and any other element
+can be an entry too, such as the `Hr` above or a form with a button. The
+[components guide](https://github.com/ui-awesome/html-core-component/blob/main/docs/components.md) has the setters, the
+parts and the script that the buttons need when no framework provides it.
+
+### Themes
+
+Each component has an enum with its parts, and a [`ui-awesome/theme`](https://github.com/ui-awesome/theme) answers with
+the classes or attributes of each one. Packages named `theme-<framework>`, such as `ui-awesome/theme-bootstrap`, have
+the answers of a CSS framework. Parts without an answer stay plain.
+
+What you set on a component wins over the theme. `part()` reaches the inner elements:
 
 ```php
-use UIAwesome\Html\Core\Component\Alert;
+<?php
 
-echo Alert::tag(['class' => 'alert alert-danger'])->content('Watch out!')->render();
+declare(strict_types=1);
+
+use uiawesome\html\core\component\{Item, Menu};
+use uiawesome\html\core\component\part\MenuPart;
+use uiawesome\theme\Theme;
+
+$theme = Theme::compose()->with(MenuPart::LINK, 'link')->with(MenuPart::ROOT, 'links');
+
+echo Menu::tag()
+    ->theme($theme)
+    ->class('footer')
+    ->part(MenuPart::LINK, ['class' => 'small', 'data-turbo' => 'false'])
+    ->items(new Item('Terms', '/terms'));
 ```
 
-#### Component context names
+```html
+<ul class="links footer">
+<li>
+<a class="link small" href="/terms" data-turbo="false">Terms</a>
+</li>
+</ul>
+```
 
-The component names, structural variants, and states this package defines are string-backed enums under
-`UIAwesome\Html\Core\Component\Values`, so callers and themes reference a symbol that static analysis can check instead
-of repeating string literals.
+### Text and markup
 
-| Enum              | Cases                                                                                   |
-| ----------------- | --------------------------------------------------------------------------------------- |
-| `ComponentName`   | `ALERT`, `BREADCRUMB`, `DROPDOWN`, `ITEM`, `MENU`, `NAVBAR`, `TOGGLE`                   |
-| `ToggleVariant`   | `MENU` (`menu`), `MENU_DROPDOWN` (`menu-dropdown`), `SELECTOR_THEME` (`selector-theme`) |
-| `NavBarVariant`   | `ALIGN_RIGHT` (`align-right`)                                                           |
-| `DropdownVariant` | `LANGUAGE` (`language`)                                                                 |
-| `ComponentState`  | `DISMISSIBLE` (`dismissible`)                                                           |
-
-Pass the enum cases to `ComponentContext` using the `$config` from the previous example:
+A string is text and is encoded: labels, icons, separators, the brand and `content()`. An element renders its own
+markup, such as `Svg` of [`ui-awesome/html-svg`](https://github.com/ui-awesome/html-svg) for an icon. `Markup` holds
+trusted markup:
 
 ```php
-use UIAwesome\Html\Core\Component\Toggle;
-use UIAwesome\Html\Core\Component\Values\{ComponentName, ToggleVariant};
-use UIAwesome\Html\Core\Config\ComponentContext;
+use uiawesome\html\core\component\Toggle;
+use uiawesome\html\core\Markup;
 
-$context = new ComponentContext(ComponentName::TOGGLE, variant: ToggleVariant::MENU);
-
-echo Toggle::tag()
-    ->config($config, $context)
-    ->content('Menu')
-    ->render();
+echo Toggle::tag()->content('Dark mode')->icon(new Markup('<svg viewBox="0 0 8 8"><path d="M4 0v8"/></svg>'))->render();
 ```
 
-The `ui-awesome/html-core` dependency for 0.5 also accepts the enum cases directly in `ComponentContext`. The context
-exposes their backing strings, so compare it against `->value` in a theme. Alert color variants, sizes, and schemes
-remain strings defined by each theme.
+```html
+<button type="button" aria-pressed="false"><span aria-hidden="true"><svg viewBox="0 0 8 8"><path d="M4 0v8"/></svg></span>Dark mode</button>
+```
 
-> [!NOTE]
->
-> The `Bootstrap5` and `Flowbite` cookbooks were removed in `0.3.0`. Flowbite is discontinued, and the Bootstrap 5
-> presets are being republished as standalone theme packages. See the [Upgrade Guide](UPGRADE.md) for the migration.
+Purify the markup of users first, for example with
+[`ui-awesome/html-purifier`](https://github.com/ui-awesome/html-purifier).
+
+A link or a button that contains another one, or that has nothing to announce, throws `LogicException`. Name a button
+that shows only an icon with `aria-label`.
 
 ## Documentation
 
-Practical guides for upgrading the package and running its development checks.
+Practical guides for using the components, upgrading the package and running its development checks.
 
+- 📚 [Components guide](https://github.com/ui-awesome/html-core-component/blob/main/docs/components.md)
 - ⬆️ [Upgrade Guide](UPGRADE.md)
 - 🧪 [Testing Guide](https://github.com/ui-awesome/html-core-component/blob/main/docs/testing.md)
 
@@ -294,8 +244,7 @@ installation, client setup and verification.
 
 - 🤖
   [`ui-awesome-html-core-component` skill](https://github.com/ui-awesome/html-core-component/blob/main/docs/agents.md):
-  alert, breadcrumb, dropdown, navbar, toggle, item and menu components, active-path and disabled-link behavior, label
-  encoding, toggles and application-scoped theme configuration through `Config` and `ComponentContext`.
+  building navigation, breadcrumbs, alerts and toggles, theming their parts, and the script that the buttons need.
 
 Use the source PHPDoc, [repository guides](#documentation),
 [skill source](skills/ui-awesome-html-core-component/SKILL.md), and [changelog](CHANGELOG.md) from the installed
@@ -303,7 +252,7 @@ revision for package-specific behavior. This package is framework-independent; n
 
 ## Package information
 
-[![PHP](https://img.shields.io/badge/%3E%3D8.3-777BB4.svg?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/releases/8.3/en.php)
+[![PHP](https://img.shields.io/badge/%3E%3D8.4-777BB4.svg?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/releases/8.4/en.php)
 [![Latest Stable Version](https://img.shields.io/packagist/v/ui-awesome/html-core-component.svg?style=for-the-badge&logo=packagist&logoColor=white&label=Stable)](https://packagist.org/packages/ui-awesome/html-core-component)
 [![Total Downloads](https://img.shields.io/packagist/dt/ui-awesome/html-core-component.svg?style=for-the-badge&logo=composer&logoColor=white&label=Downloads)](https://packagist.org/packages/ui-awesome/html-core-component)
 

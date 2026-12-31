@@ -1,4 +1,4 @@
 interface:
   display_name: "UI Awesome HTML Core Component"
-  short_description: "Render alerts, menus and navigation primitives"
-  default_prompt: "Use $ui-awesome-html-core-component to render alerts, menus and navigation primitives with immutable components."
+  short_description: "Build and theme navigation, alerts and toggles"
+  default_prompt: "Use $ui-awesome-html-core-component to build an accessible navbar with a dropdown and theme its parts."
