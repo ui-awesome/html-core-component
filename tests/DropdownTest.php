@@ -107,7 +107,7 @@ final class DropdownTest extends TestCase
             Dropdown::tag()
                 ->content('Account')
                 ->render(),
-                'Dropdown needs items.',
+            'Dropdown needs items.',
         );
     }
 

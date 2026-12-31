@@ -46,6 +46,7 @@ final class NavBarTest extends TestCase
             'Brand must accept markup.',
         );
     }
+
     public function testBrandTheme(): void
     {
         self::assertSame(
@@ -140,7 +141,7 @@ final class NavBarTest extends TestCase
             NavBar::tag()
                 ->toggle('Menu')
                 ->render(),
-            'Navbar needs a brand, a menu or content.'
+            'Navbar needs a brand, a menu or content.',
         );
     }
 

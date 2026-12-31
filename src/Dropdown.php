@@ -132,12 +132,13 @@ final class Dropdown extends BaseItemList implements ContentInterface
                     Toggle::tag()
                         ->controls($id)
                         ->content(new Markup($this->getContent())),
-                        $this->togglePart,
-                    ),
+                    $this->togglePart,
+                ),
                 Html::element(
                     Lists::UL,
                     $items,
-                    $list, encode:
+                    $list,
+                    encode:
                     false,
                 ),
             ),

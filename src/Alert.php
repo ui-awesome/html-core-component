@@ -112,7 +112,8 @@ final class Alert extends BaseComponent implements ContentInterface
                 $this->renderIcon(AlertPart::ICON, $this->icon),
                 self::wrap(
                     Block::DIV,
-                    $this->attributesOf([AlertPart::BODY]), $this->getContent(),
+                    $this->attributesOf([AlertPart::BODY]),
+                    $this->getContent(),
                 ),
                 $close,
             ),

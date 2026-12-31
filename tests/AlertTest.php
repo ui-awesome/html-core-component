@@ -120,8 +120,8 @@ final class AlertTest extends TestCase
             Alert::tag()
                 ->dismissible('Close')
                 ->render(),
-                'Alert needs a message.',
-            );
+            'Alert needs a message.',
+        );
     }
 
     public function testRole(): void
