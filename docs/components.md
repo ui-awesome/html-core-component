@@ -202,8 +202,9 @@ The recipe of `AlertPart::CLOSE` configures a `uiawesome\html\form\Button`.
 
 ## Behavior without a framework
 
-The components render markup only. The element that a button shows and hides is always the next one, so one rule hides
-it while the button says that it is collapsed:
+The components render markup only. In `NavBar` and `Dropdown` the element that the button shows and hides is the next
+one, so one rule hides it while the button says that it is collapsed. Put the target of a `Toggle` of your own right
+after it, or hide it with a rule for its ID:
 
 ```css
 button[aria-expanded="false"] + * {
@@ -215,13 +216,15 @@ And one listener switches the buttons and removes the dismissed alerts:
 
 ```js
 document.addEventListener("click", (event) => {
-  const button = event.target.closest("button[aria-controls]");
+  const button = event.target.closest("button[aria-controls], button[aria-pressed]");
 
   if (button === null) {
     return;
   }
 
-  if (button.hasAttribute("aria-expanded")) {
+  if (button.hasAttribute("aria-pressed")) {
+    button.setAttribute("aria-pressed", String(button.getAttribute("aria-pressed") !== "true"));
+  } else if (button.hasAttribute("aria-expanded")) {
     button.setAttribute("aria-expanded", String(button.getAttribute("aria-expanded") !== "true"));
   } else {
     document.getElementById(button.getAttribute("aria-controls")).remove();

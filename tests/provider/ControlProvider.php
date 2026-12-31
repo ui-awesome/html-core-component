@@ -58,6 +58,11 @@ final class ControlProvider
                 [],
                 '<a><input name="a" type="hidden">Save</a>',
             ],
+            'hidden mark before text' => [
+                '<span aria-hidden="true">x</span> Close',
+                [],
+                '<a><span aria-hidden="true">x</span> Close</a>',
+            ],
             'image' => [
                 '<img src="/a.png" alt="Acme">',
                 [],
@@ -122,6 +127,18 @@ final class ControlProvider
             ],
             'drawing' => [
                 '<svg><path d="M0 0"/></svg>',
+                [],
+            ],
+            'hidden element with a title' => [
+                '<span aria-hidden="true" title="Close"></span>',
+                [],
+            ],
+            'hidden text' => [
+                '<span aria-hidden="true">Close</span>',
+                [],
+            ],
+            'hidden text on several lines' => [
+                "<SPAN aria-hidden=\"true\">\nClose\n</SPAN>",
                 [],
             ],
             'empty' => [

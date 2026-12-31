@@ -111,7 +111,8 @@ across several releases, apply them in order, oldest first.
   ```
 
 - **Has a link or a button without a name, or with another link or button inside.** It throws `LogicException`. Add text
-  or an `aria-label` attribute.
+  or an `aria-label` attribute, and move the inner link or button out of it. Text inside an element with
+  `aria-hidden="true"` names nothing.
 - **Styles, scripts or tests the rendered markup.** Review these changes:
   - `Menu` renders its `<ul>` without a `<div>` around it, and its attributes go to the `<ul>`.
   - A dropdown in a menu is the `<li>`, without a `<div>` inside.

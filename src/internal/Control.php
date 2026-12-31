@@ -11,7 +11,9 @@ use uiawesome\html\core\interop\Inline;
 use uiawesome\html\helper\Attributes;
 
 use function preg_match;
+use function preg_match_all;
 use function sprintf;
+use function str_replace;
 use function strip_tags;
 use function trim;
 
@@ -20,6 +22,10 @@ use function trim;
  */
 final class Control
 {
+    /**
+     * Regular expression for an element that assistive technology does not read.
+     */
+    private const string HIDDEN_PATTERN = '/<([a-z][a-z0-9]*)\b[^>]*\saria-hidden="true"[^>]*>.*?<\/\1>/is';
     /**
      * Regular expression for the elements that a link or a button cannot contain.
      *
@@ -60,10 +66,15 @@ final class Control
             );
         }
 
-        // The icon is hidden from assistive technology, so its text and attributes do not count.
+        // The icon and the content with `aria-hidden` are hidden from assistive technology, so their text and
+        // attributes do not count.
+        preg_match_all(self::HIDDEN_PATTERN, $content, $hidden);
+
+        $announced = str_replace($hidden[0], '', $content);
+
         if (
-            trim(strip_tags($content)) === ''
-            && preg_match(self::NAME_PATTERN, sprintf('%s%s', Attributes::render($attributes), $content)) !== 1
+            trim(strip_tags($announced)) === ''
+            && preg_match(self::NAME_PATTERN, sprintf('%s%s', Attributes::render($attributes), $announced)) !== 1
         ) {
             throw new LogicException(
                 Message::CONTROL_HAS_NO_NAME->getMessage($tag->value),
