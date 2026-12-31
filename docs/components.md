@@ -203,7 +203,8 @@ The recipe of `AlertPart::CLOSE` configures a `uiawesome\html\form\Button`.
 ## Behavior without a framework
 
 The components render markup only. One script hides what a collapsed button controls, switches the buttons and removes
-the dismissed alerts. It finds each element by the ID in `aria-controls`, so that element can be anywhere in the page:
+the dismissed alerts. It finds each element by the ID in `aria-controls`, so that element can be anywhere in the page.
+Load it after the content, for example with `defer`:
 
 ```js
 const sync = (button) => {
