@@ -1,7 +1,7 @@
 {
     "name": "ui-awesome/html-core-component",
     "type": "library",
-    "description": "Fluent, immutable component primitives for PHP: alerts, breadcrumbs, dropdowns, navbars, toggles, and menu items.",
+    "description": "Accessible, immutable HTML components for PHP: alert, breadcrumb, dropdown, menu, navbar and toggle, themed by part.",
     "keywords": [
         "ui-awesome",
         "html",
@@ -27,38 +27,37 @@
         }
     ],
     "require": {
-        "php": "^8.3",
-        "ui-awesome/html-attribute": "^0.8.4",
-        "ui-awesome/html-contracts": "^0.2.4",
-        "ui-awesome/html-core": "^0.9.2",
-        "ui-awesome/html-helper": "^0.7.9",
-        "ui-awesome/html-interop": "^0.4.2",
-        "ui-awesome/html-mixin": "^0.8.4",
-        "ui-awesome/html-svg": "^0.8.1"
+        "php": "^8.4",
+        "ui-awesome/html": "^0.8",
+        "ui-awesome/html-core": "^0.10",
+        "ui-awesome/html-helper": "^0.9",
+        "ui-awesome/theme": "^0.1"
     },
     "require-dev": {
         "infection/infection": "^0.35",
-        "maglnet/composer-require-checker": "^4.1",
-        "php-forge/coding-standard": "^0.3",
+        "php-forge/coding-standard": "^0.4",
         "php-forge/support": "^0.3",
         "phpstan/extension-installer": "^1.4",
-        "phpstan/phpstan": "^2.1",
-        "phpstan/phpstan-strict-rules": "^2.0",
+        "phpstan/phpstan": "^2.2",
+        "phpstan/phpstan-strict-rules": "^2.0.3",
         "phpunit/phpunit": "^12.5"
+    },
+    "suggest": {
+        "ui-awesome/html-purifier": "Purifies untrusted HTML before it reaches a setter that renders raw markup."
     },
     "autoload": {
         "psr-4": {
-            "UIAwesome\\Html\\Core\\Component\\": "src"
+            "uiawesome\\html\\core\\component\\": "src"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "UIAwesome\\Html\\Core\\Component\\Tests\\": "tests"
+            "uiawesome\\html\\core\\component\\tests\\": "tests"
         }
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.6.x-dev"
+            "dev-main": "0.7.x-dev"
         },
         "skills": {
             "source": "skills"
@@ -76,8 +75,11 @@
         "check-dependencies": "composer-require-checker check",
         "ecs": "ecs check --fix",
         "ecs-check": "ecs check --ansi",
-        "mutation": "infection --threads=4 --ignore-msi-with-no-mutations --min-msi=100 --min-covered-msi=100",
-        "mutation-static": "@mutation --static-analysis-tool=phpstan --static-analysis-tool-options=--memory-limit=-1",
+        "mutation": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php -d memory_limit=-1 vendor/bin/infection"
+        ],
+        "mutation-static": "@mutation --static-analysis-tool=phpstan",
         "rector": "rector process",
         "rector-check": "rector process --dry-run",
         "static": "phpstan --memory-limit=-1",

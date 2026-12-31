@@ -2,669 +2,204 @@
 
 declare(strict_types=1);
 
-namespace UIAwesome\Html\Core\Component\Tests;
+namespace uiawesome\html\core\component\tests;
 
-use PHPForge\Support\Stub\Unit;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
-use UIAwesome\Html\Attribute\Values\{Data, Role};
-use UIAwesome\Html\Core\Component\{Alert, Toggle};
-use UIAwesome\Html\Core\Component\Tests\Support\{ComponentTheme, Theme, VariantTheme};
-use UIAwesome\Html\Core\Component\Values\{ComponentName, ComponentState};
-use UIAwesome\Html\Core\Config\{Call, ComponentContext, Config, Cookbook, Recipe};
-use UIAwesome\Html\Interop\Block;
+use uiawesome\html\core\attribute\values\Role;
+use uiawesome\html\core\component\Alert;
+use uiawesome\html\core\component\part\{AlertPart, AlertVariant};
+use uiawesome\html\core\component\tests\support\NamedTheme;
+use uiawesome\html\core\Markup;
+use uiawesome\html\form\Button;
+use uiawesome\theme\{Recipe, Theme};
 
 /**
- * Unit tests for the {@see Alert} component rendering and immutable configuration.
+ * Unit tests for the {@see Alert} component.
  */
 #[Group('alert')]
 final class AlertTest extends TestCase
 {
-    public function testConfigAppliesDismissibleRecipeWhenContextHasDismissibleState(): void
+    public function testBody(): void
     {
         self::assertSame(
             <<<HTML
-            <div class="alert alert-dismissible" id="alert" role="alert">
-            Watch out!
-            <button class="alert-close" type="button" aria-label="Close">
-            </button>
+            <div role="alert">
+            <div class="body">
+            Saved
+            </div>
             </div>
             HTML,
             Alert::tag()
-                ->config(
-                    new Config(new ComponentTheme()),
-                    new ComponentContext(ComponentName::ALERT, states: [ComponentState::DISMISSIBLE]),
-                )
-                ->content('Watch out!')
-                ->id('alert')
+                ->content('Saved')
+                ->part(AlertPart::BODY, 'body')
                 ->render(),
-            'Dismissible recipe must add its class and close toggle.',
+            'Message must get its own element only when the part has attributes.',
         );
     }
 
-    public function testConfigEmbedsToggleSuppliedByRecipe(): void
+    public function testDismissible(): void
     {
-        $toggle = Toggle::tag()
-            ->addDataAttribute('dismiss-target', '#alert')
-            ->class('close-button')
-            ->content('Close');
-
-        $config = new Config(
-            new Theme(
-                'stub',
-                new Recipe(
-                    'stub.alert.dismissible',
-                    new Cookbook(
-                        new Call('class', 'alert-shell is-dismissible'),
-                        new Call('toggle', $toggle),
-                    ),
-                ),
-            ),
-        );
+        $alert = Alert::tag()
+            ->id('saved')
+            ->content('Saved')
+            ->dismissible('Close & hide');
 
         self::assertSame(
             <<<HTML
-            <div class="alert-shell is-dismissible" id="alert" role="alert">
-            Watch the bus!
-            <button class="close-button" type="button" data-dismiss-target="#alert">
-            Close
-            </button>
+            <div id="saved" role="alert">
+            Saved
+            <button type="button" aria-controls="saved">Close &amp; hide</button>
             </div>
             HTML,
-            Alert::tag()
-                ->config(
-                    $config,
-                    new ComponentContext('alert'),
-                )
-                ->content('Watch the bus!')
-                ->id('alert')
-                ->render(),
-            'Recipe toggle must render after the content.',
+            $alert->render(),
+            'Button must have text and name the alert.',
         );
-    }
-
-    public function testConfigIsOverriddenByFluentCallsMadeAfterwards(): void
-    {
-        $config = new Config(
-            new Theme(
-                'stub',
-                new Recipe(
-                    'stub.alert',
-                    new Cookbook(
-                        new Call('class', 'from-config'),
-                        new Call('id', 'id-config'),
-                    ),
-                ),
-            ),
-        );
-
         self::assertSame(
             <<<HTML
-            <div class="from-config" id="id-user" role="alert">
-            content
+            <div id="saved" role="alert">
+            Saved
             </div>
             HTML,
-            Alert::tag()
-                ->config($config, new ComponentContext('alert'))
-                ->content('content')
-                ->id('id-user')
-                ->render(),
-            'Local call must win over the recipe value.',
+            $alert->dismissible(null)->render(),
+            'Button must be removed.',
         );
     }
 
-    public function testConfigOmitsDismissibleRecipeWhenContextLacksDismissibleState(): void
+    public function testDismissibleGeneratesIdForButton(): void
     {
-        self::assertSame(
-            <<<HTML
-            <div class="alert" id="alert" role="alert">
-            Watch out!
-            </div>
-            HTML,
-            Alert::tag()
-                ->config(
-                    new Config(new ComponentTheme()),
-                    new ComponentContext(ComponentName::ALERT),
-                )
-                ->content('Watch out!')
-                ->id('alert')
-                ->render(),
-            'Base recipe must apply without the dismissible class or toggle.',
-        );
-    }
-
-    public function testConfigRendersIdenticallyForEnumAndStringContext(): void
-    {
-        $config = new Config(new ComponentTheme());
-
-        $fromStrings = Alert::tag()
-            ->config(
-                $config,
-                new ComponentContext('alert', states: ['dismissible']),
-            )
-            ->content('Watch out!')
-            ->id('alert')
+        $html = Alert::tag()
+            ->content('Saved')
+            ->dismissible('Close')
             ->render();
 
-        self::assertSame(
-            <<<HTML
-            <div class="alert alert-dismissible" id="alert" role="alert">
-            Watch out!
-            <button class="alert-close" type="button" aria-label="Close">
-            </button>
-            </div>
-            HTML,
-            $fromStrings,
-            'String context must resolve the dismissible recipe.',
-        );
-        self::assertSame(
-            $fromStrings,
-            Alert::tag()
-                ->config(
-                    $config,
-                    new ComponentContext(ComponentName::ALERT, states: [ComponentState::DISMISSIBLE]),
-                )
-                ->content('Watch out!')
-                ->id('alert')
-                ->render(),
-            'Enum context must render the same markup as the string context.',
+        self::assertMatchesRegularExpression(
+            '/^<div id="(alert-[0-9a-f]{16})" role="alert">.*aria-controls="\1"/s',
+            $html,
+            'Button must refer to the generated identifier.',
         );
     }
 
-    public function testConfigResolvesVariantFromContext(): void
+    public function testIcon(): void
     {
-        $config = new Config(
-            new VariantTheme(
-                'stub',
-                'alert alert-%1$s',
-                ['danger', 'info'],
-            ),
-        );
-
         self::assertSame(
             <<<HTML
-            <div class="alert alert-danger" id="alert" role="alert">
-            Watch out!
+            <div role="alert">
+            <span aria-hidden="true"><svg></svg></span>
+            Saved
             </div>
             HTML,
             Alert::tag()
-                ->config(
-                    $config,
-                    new ComponentContext('alert', variant: 'danger'),
-                )
-                ->content('Watch out!')
-                ->id('alert')
+                ->content('Saved')
+                ->icon(new Markup('<svg></svg>'))
                 ->render(),
-            'Wrapper class must carry the context variant.',
+            'Icon must be hidden from assistive technology.',
         );
     }
 
-    public function testConfigSkipsRecipesWhenContextVariantIsUnknown(): void
+    public function testRender(): void
     {
-        $config = new Config(
-            new VariantTheme(
-                'stub',
-                'alert alert-%1$s',
-                ['danger', 'info'],
-            ),
-        );
-
         self::assertSame(
             <<<HTML
-            <div id="alert" role="alert">
-            Watch out!
+            <div role="alert">
+            Tea &amp; <b>coffee</b>
             </div>
             HTML,
             Alert::tag()
-                ->config(
-                    $config,
-                    new ComponentContext('alert', variant: 'unmapped'),
-                )
-                ->content('Watch out!')
-                ->id('alert')
+                ->content('Tea & ')
+                ->content(new Markup('<b>coffee</b>'))
                 ->render(),
-            'Unresolved variant must leave the component untouched.',
-        );
-    }
-
-    public function testRenderAutoGeneratesId(): void
-    {
-        self::assertStringContainsString(
-            'alert-',
-            Alert::tag()
-                ->content('value')
-                ->render(),
-            "Auto-generated id must use the 'alert-' prefix.",
+            'Text must be encoded and markup must be kept.',
         );
     }
 
     public function testRenderEmpty(): void
     {
-        self::assertEmpty(
-            Alert::tag()->render(),
-            'Empty alert must render an empty string.',
-        );
-    }
-
-    public function testRenderOmitsPrefixWrapperWhenPrefixContentIsEmpty(): void
-    {
         self::assertSame(
-            <<<HTML
-            <div id="alert" role="alert">
-            content
-            </div>
-            HTML,
+            '',
             Alert::tag()
-                ->content('content')
-                ->id('alert')
-                ->prefixTag(Block::DIV)
+                ->dismissible('Close')
                 ->render(),
-            'Empty prefix content must skip the prefix wrapper even when the prefix tag is a valid enum.',
-        );
+                'Alert needs a message.',
+            );
     }
 
-    public function testRenderOmitsPrefixWrapperWhenPrefixTagIsNotBacked(): void
+    public function testRole(): void
     {
         self::assertSame(
             <<<HTML
-            <div id="alert" role="alert">
-            prefix
-            content
+            <div role="status">
+            Saved
             </div>
             HTML,
             Alert::tag()
-                ->content('content')
-                ->id('alert')
-                ->prefix('prefix')
-                ->prefixTag(Unit::value)
+                ->role(Role::STATUS)
+                ->content('Saved')
                 ->render(),
-            'A tag without a backing value must leave the prefix unwrapped.',
+            'Caller must be able to lower the urgency.',
         );
     }
 
-    public function testRenderWithAttributes(): void
+    public function testTheme(): void
     {
         self::assertSame(
             <<<HTML
-            <div class="value" id="alert" role="alert">
-            content
+            <div class="alert-root variant-danger alert-dismissible" id="declined" role="alert">
+            <span class="alert-icon" aria-hidden="true">!</span>
+            <div class="alert-body">
+            Card declined
+            </div>
+            <button class="alert-close" type="button" aria-controls="declined"><span class="alert-close-label">Close</span></button>
             </div>
             HTML,
             Alert::tag()
-                ->attributes(['class' => 'value'])
-                ->content('content')
-                ->id('alert')
+                ->id('declined')
+                ->theme(NamedTheme::create(), AlertVariant::DANGER)
+                ->icon('!')
+                ->content('Card declined')
+                ->dismissible('Close')
                 ->render(),
-            'Attribute map must be applied.',
+            'Parts must be themed.',
         );
     }
 
-    public function testRenderWithContainerAttributes(): void
+    public function testThemeWithRecipeForButton(): void
     {
-        self::assertSame(
-            <<<HTML
-            <div id="alert" role="alert">
-            <div class="value">
-            content
-            </div>
-            </div>
-            HTML,
-            Alert::tag()
-                ->containerAttributes(['class' => 'value'])
-                ->containerTag(Block::DIV)
-                ->content('content')
-                ->id('alert')
-                ->render(),
-            'Container attributes must decorate the inner wrapper.',
+        $theme = Theme::compose()->with(
+            AlertPart::CLOSE,
+            new Recipe(
+                Button::class,
+                [
+                    'class' => 'close',
+                    'type' => 'submit',
+                ],
+                static fn(Button $button): Button => $button
+                    ->content(new Markup('<svg></svg>'))
+                    ->title('Hide'),
+            ),
         );
-    }
 
-    public function testRenderWithContainerTag(): void
-    {
         self::assertSame(
             <<<HTML
-            <div id="alert" role="alert">
-            <article>
-            content
-            </article>
+            <div id="saved" role="alert">
+            Saved
+            <button class="close own" type="button" title="Hide" aria-controls="saved" data-id="1">Close<svg></svg></button>
             </div>
             HTML,
             Alert::tag()
-                ->containerTag(Block::ARTICLE)
-                ->content('content')
-                ->id('alert')
-                ->render(),
-            'Custom container tag must wrap the content.',
-        );
-    }
-
-    public function testRenderWithContent(): void
-    {
-        self::assertSame(
-            <<<HTML
-            <div id="alert" role="alert">
-            content
-            </div>
-            HTML,
-            Alert::tag()
-                ->content('content')
-                ->id('alert')
-                ->render(),
-            'Content must render between the wrapper tags.',
-        );
-    }
-
-    public function testRenderWithId(): void
-    {
-        self::assertSame(
-            <<<HTML
-            <div id="alert" role="alert">
-            content
-            </div>
-            HTML,
-            Alert::tag()
-                ->content('content')
-                ->id('alert')
-                ->render(),
-            'Explicit id must override the generated id.',
-        );
-    }
-
-    public function testRenderWithPrefix(): void
-    {
-        self::assertSame(
-            <<<HTML
-            <div id="alert" role="alert">
-            prefix
-            content
-            </div>
-            HTML,
-            Alert::tag()
-                ->content('content')
-                ->id('alert')
-                ->prefix('prefix')
-                ->render(),
-            'Prefix must precede the content.',
-        );
-    }
-
-    public function testRenderWithPrefixAttributes(): void
-    {
-        self::assertSame(
-            <<<HTML
-            <div id="alert" role="alert">
-            <div class="value">
-            prefix
-            </div>
-            content
-            </div>
-            HTML,
-            Alert::tag()
-                ->content('content')
-                ->id('alert')
-                ->prefix('prefix')
-                ->prefixAttributes(['class' => 'value'])
-                ->prefixTag(Block::DIV)
-                ->render(),
-            'Prefix attributes must decorate the prefix wrapper.',
-        );
-    }
-
-    public function testRenderWithPrefixTag(): void
-    {
-        self::assertSame(
-            <<<HTML
-            <div id="alert" role="alert">
-            <article>
-            prefix
-            </article>
-            content
-            </div>
-            HTML,
-            Alert::tag()
-                ->content('content')
-                ->id('alert')
-                ->prefix('prefix')
-                ->prefixTag(Block::ARTICLE)
-                ->render(),
-            'Custom prefix tag must wrap the prefix.',
-        );
-    }
-
-    public function testRenderWithPrefixTagFalse(): void
-    {
-        self::assertSame(
-            <<<HTML
-            <div id="alert" role="alert">
-            prefix
-            content
-            </div>
-            HTML,
-            Alert::tag()
-                ->content('content')
-                ->id('alert')
-                ->prefix('prefix')
-                ->prefixTag(false)
-                ->render(),
-            "'false' prefix tag must drop the prefix wrapper.",
-        );
-    }
-
-    public function testRenderWithRole(): void
-    {
-        self::assertSame(
-            <<<HTML
-            <div id="alert" role="banner">
-            content
-            </div>
-            HTML,
-            Alert::tag()
-                ->content('content')
-                ->id('alert')
-                ->role('banner')
-                ->render(),
-            "'role' must override the 'alert' default.",
-        );
-    }
-
-    public function testRenderWithRoleUsingEnum(): void
-    {
-        self::assertSame(
-            <<<HTML
-            <div id="alert" role="banner">
-            content
-            </div>
-            HTML,
-            Alert::tag()
-                ->content('content')
-                ->id('alert')
-                ->role(Role::BANNER)
-                ->render(),
-            "'role' must override the 'alert' default.",
-        );
-    }
-
-    public function testRenderWithStyle(): void
-    {
-        self::assertSame(
-            <<<HTML
-            <div id="alert" role="alert" style='value'>
-            content
-            </div>
-            HTML,
-            Alert::tag()
-                ->content('content')
-                ->id('alert')
-                ->style('value')
-                ->render(),
-            "'style' must be serialized.",
-        );
-    }
-
-    public function testRenderWithSuffix(): void
-    {
-        self::assertSame(
-            <<<HTML
-            <div id="alert" role="alert">
-            content
-            suffix
-            </div>
-            HTML,
-            Alert::tag()
-                ->content('content')
-                ->id('alert')
-                ->suffix('suffix')
-                ->render(),
-            'Suffix must follow the content.',
-        );
-    }
-
-    public function testRenderWithSuffixAttributes(): void
-    {
-        self::assertSame(
-            <<<HTML
-            <div id="alert" role="alert">
-            content
-            <div class="value">
-            suffix
-            </div>
-            </div>
-            HTML,
-            Alert::tag()
-                ->content('content')
-                ->id('alert')
-                ->suffix('suffix')
-                ->suffixAttributes(['class' => 'value'])
-                ->suffixTag(Block::DIV)
-                ->render(),
-            'Suffix attributes must decorate the suffix wrapper.',
-        );
-    }
-
-    public function testRenderWithSuffixTag(): void
-    {
-        self::assertSame(
-            <<<HTML
-            <div id="alert" role="alert">
-            content
-            <article>
-            suffix
-            </article>
-            </div>
-            HTML,
-            Alert::tag()
-                ->content('content')
-                ->id('alert')
-                ->suffix('suffix')
-                ->suffixTag(Block::ARTICLE)
-                ->render(),
-            'Custom suffix tag must wrap the suffix.',
-        );
-    }
-
-    public function testRenderWithSuffixTagFalse(): void
-    {
-        self::assertSame(
-            <<<HTML
-            <div id="alert" role="alert">
-            content
-            suffix
-            </div>
-            HTML,
-            Alert::tag()
-                ->content('content')
-                ->id('alert')
-                ->suffix('suffix')
-                ->suffixTag(false)
-                ->render(),
-            "'false' suffix tag must drop the suffix wrapper.",
-        );
-    }
-
-    public function testRenderWithTemplate(): void
-    {
-        self::assertSame(
-            <<<HTML
-            <div id="alert" role="alert">
-            <span>
-            content
-            </span>
-            </div>
-            HTML,
-            Alert::tag()
-                ->content('content')
-                ->id('alert')
-                ->template('<span>\n{content}\n</span>')
-                ->render(),
-            'Custom template must control the rendered structure.',
-        );
-    }
-
-    public function testRenderWithToggle(): void
-    {
-        self::assertSame(
-            <<<HTML
-            <div id="alert" role="alert">
-            content
-            <button type="button" data-dropdown-toggle="value">
-            toggle-content
-            </button>
-            </div>
-            HTML,
-            Alert::tag()
-                ->content('content')
-                ->id('alert')
-                ->toggle(
-                    Toggle::tag()
-                        ->addDataAttribute('dropdown-toggle', 'value')
-                        ->content('toggle-content'),
+                ->id('saved')
+                ->theme($theme)
+                ->content('Saved')
+                ->dismissible('Close')
+                ->part(
+                    AlertPart::CLOSE,
+                    [
+                        'class' => 'own',
+                        'data' => ['id' => 1],
+                    ],
                 )
                 ->render(),
-            'Toggle must render after the content.',
-        );
-    }
-
-    public function testRenderWithToggleUsingEnum(): void
-    {
-        self::assertSame(
-            <<<HTML
-            <div id="alert" role="alert">
-            content
-            <button type="button" data-toggle="value">
-            toggle-content
-            </button>
-            </div>
-            HTML,
-            Alert::tag()
-                ->content('content')
-                ->id('alert')
-                ->toggle(
-                    Toggle::tag()
-                        ->addDataAttribute(Data::TOGGLE, 'value')
-                        ->content('toggle-content'),
-                )
-                ->render(),
-            'Toggle must render after the content.',
-        );
-    }
-
-    public function testRenderWithToggleWhenIdAttributeIsNotAString(): void
-    {
-        self::assertSame(
-            <<<HTML
-            <div id="7" role="alert">
-            content
-            <button type="button">
-            toggle-content
-            </button>
-            </div>
-            HTML,
-            Alert::tag()
-                ->attributes(['id' => 7])
-                ->content('content')
-                ->toggle(Toggle::tag()->content('toggle-content'))
-                ->render(),
-            'Non-string id must be replaced by an empty data value.',
+            'Recipe must run, and the theme must not change the type of the button.',
         );
     }
 }
