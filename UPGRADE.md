@@ -27,6 +27,10 @@ across several releases, apply them in order, oldest first.
   | `uiawesome\html\core\component\internal\Control`   | `uiawesome\html\core\component\Control`   |
   | `uiawesome\html\core\component\internal\ItemParts` | `uiawesome\html\core\component\ItemParts` |
 
+  A namespace inside the braces of a grouped import is not renamed, as in
+  `uiawesome\html\core\component\{internal\Control, Menu}`. Rename it by hand:
+  `uiawesome\html\core\component\{Control, Menu}`.
+
 ## 0.6.0
 
 ### Every project (0.6.0)
