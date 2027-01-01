@@ -3,6 +3,30 @@
 Each release lists first what every project has to do, then the cases that apply only to some projects. When upgrading
 across several releases, apply them in order, oldest first.
 
+## 0.7.0
+
+### Every project (0.7.0)
+
+1. Update the package:
+
+   ```bash
+   composer require ui-awesome/html-core-component:^0.7 --with-all-dependencies
+   ```
+
+### Only if the project does one of these (0.7.0)
+
+- **Extends `base\BaseItemList`, or uses `internal\Control` or `internal\ItemParts`.** The two classes are in the root
+  namespace of the package. Rename their imports, here in `src` and `tests`:
+
+  ```bash
+  find src tests -name '*.php' -exec perl -pi -e 's/uiawesome\\html\\core\\component\\internal\b/uiawesome\\html\\core\\component/g' {} +
+  ```
+
+  | Before                                             | After                                     |
+  | -------------------------------------------------- | ----------------------------------------- |
+  | `uiawesome\html\core\component\internal\Control`   | `uiawesome\html\core\component\Control`   |
+  | `uiawesome\html\core\component\internal\ItemParts` | `uiawesome\html\core\component\ItemParts` |
+
 ## 0.6.0
 
 ### Every project (0.6.0)

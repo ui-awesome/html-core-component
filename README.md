@@ -38,7 +38,7 @@
 ### Installation
 
 ```bash
-composer require ui-awesome/html-core-component:^0.6
+composer require ui-awesome/html-core-component:^0.7
 ```
 
 The package requires PHP `8.4` or later.
