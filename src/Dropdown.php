@@ -7,7 +7,6 @@ namespace uiawesome\html\core\component;
 use BackedEnum;
 use Override;
 use uiawesome\html\core\component\base\BaseItemList;
-use uiawesome\html\core\component\internal\ItemParts;
 use uiawesome\html\core\component\part\{DropdownPart, MenuPart};
 use uiawesome\html\core\contracts\element\ContentInterface;
 use uiawesome\html\core\Html;
@@ -39,9 +38,8 @@ final class Dropdown extends BaseItemList implements ContentInterface
     private DropdownPart|MenuPart $togglePart = DropdownPart::TOGGLE;
 
     /**
-     * Returns the dropdown as an entry of a menu, where the `<li>` is its main element.
-     *
-     * @internal {@see Menu} calls it when it renders.
+     * Returns the dropdown as an entry of a menu, where the `<li>` is its main element. {@see Menu} calls it when it
+     * renders.
      *
      * @param Menu $menu Menu that contains the dropdown.
      *

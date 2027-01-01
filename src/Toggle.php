@@ -8,7 +8,6 @@ use LogicException;
 use Override;
 use uiawesome\html\core\attribute\CanBeDisabled;
 use uiawesome\html\core\component\base\BaseComponent;
-use uiawesome\html\core\component\internal\Control;
 use uiawesome\html\core\component\mixin\HasIcon;
 use uiawesome\html\core\component\part\TogglePart;
 use uiawesome\html\core\contracts\element\ContentInterface;

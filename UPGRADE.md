@@ -14,7 +14,7 @@ across several releases, apply them in order, oldest first.
 
    ```bash
    composer remove --no-update ui-awesome/html-attribute ui-awesome/html-contracts ui-awesome/html-interop ui-awesome/html-mixin
-   composer require ui-awesome/html-core-component:^0.6
+   composer require ui-awesome/html-core-component:^0.6 --with-all-dependencies
    ```
 
    If `composer.json` lists `ui-awesome/html`, `ui-awesome/html-core` or `ui-awesome/html-helper`, add
@@ -188,7 +188,7 @@ across several releases, apply them in order, oldest first.
 1. Upgrade PHP to `8.3` or later, then update the package:
 
    ```bash
-   composer require ui-awesome/html-core-component:^0.2
+   composer require ui-awesome/html-core-component:^0.2 --with-all-dependencies
    ```
 
 2. Replace `widget()` with `tag()`, as in `Menu::tag()`.

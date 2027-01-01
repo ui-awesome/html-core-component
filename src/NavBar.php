@@ -6,7 +6,6 @@ namespace uiawesome\html\core\component;
 
 use Override;
 use uiawesome\html\core\component\base\BaseComponent;
-use uiawesome\html\core\component\internal\Control;
 use uiawesome\html\core\component\part\NavBarPart;
 use uiawesome\html\core\contracts\element\ContentInterface;
 use uiawesome\html\core\contracts\RenderableInterface;

@@ -6,7 +6,6 @@ namespace uiawesome\html\core\component;
 
 use Override;
 use uiawesome\html\core\component\base\BaseItemList;
-use uiawesome\html\core\component\internal\ItemParts;
 use uiawesome\html\core\component\part\BreadcrumbPart;
 use uiawesome\html\core\contracts\RenderableInterface;
 use uiawesome\html\core\Html;

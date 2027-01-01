@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## 0.6.1 Under development
 
+- refactor: move `Control` and `ItemParts` from the `internal` namespace to the root namespace of the package.
+
 ## 0.6.0 December 30, 2026
 
 - feat!: rebuild the components on `ui-awesome/theme` parts with accessible markup, PHP `8.4` and the namespace `uiawesome\html\core\component`.

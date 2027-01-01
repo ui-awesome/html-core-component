@@ -4,8 +4,7 @@ declare(strict_types=1);
 
 namespace uiawesome\html\core\component\base;
 
-use uiawesome\html\core\component\internal\{Control, ItemParts};
-use uiawesome\html\core\component\Item;
+use uiawesome\html\core\component\{Control, Item, ItemParts};
 use uiawesome\html\core\contracts\RenderableInterface;
 use uiawesome\html\core\Html;
 use uiawesome\html\core\interop\{Inline, Lists};
