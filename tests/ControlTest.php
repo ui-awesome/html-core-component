@@ -7,8 +7,8 @@ namespace uiawesome\html\core\component\tests;
 use LogicException;
 use PHPUnit\Framework\Attributes\{DataProviderExternal, Group};
 use PHPUnit\Framework\TestCase;
+use uiawesome\html\core\component\Control;
 use uiawesome\html\core\component\exception\Message;
-use uiawesome\html\core\component\internal\Control;
 use uiawesome\html\core\component\tests\provider\ControlProvider;
 use uiawesome\html\core\interop\Inline;
 

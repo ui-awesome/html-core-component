@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace uiawesome\html\core\component\internal;
+namespace uiawesome\html\core\component;
 
 use UnitEnum;
 
